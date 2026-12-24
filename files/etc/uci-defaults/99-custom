@@ -26,9 +26,6 @@ uci set network.lan.proto='static'
 uci set network.lan.netmask='255.255.255.0'
 uci commit network
 
-sed -i 's/services/control/g' "/usr/lib/lua/luci/controller/wolplus.lua"
-sed -i 's/services/control/g' "/usr/lib/lua/luci/view/wolplus/index.htm"
-
 sed -i "/log-facility/d" "/etc/dnsmasq.conf"
 echo "log-facility=/dev/null" >> "/etc/dnsmasq.conf"
 
