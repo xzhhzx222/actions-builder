@@ -50,7 +50,7 @@ git clone https://github.com/sirpdboy/luci-app-advanced.git "${CUSTOM_DIR}/luci-
 # rm -rf package/fw876
 
 # 添加vernesong/OpenClash
-git clone --depth=1 https://github.com/vernesong/OpenClash.git package/vernesong/OpenClash
+git clone https://github.com/vernesong/OpenClash.git -b dev --single-branch --depth=1 package/vernesong/OpenClash
 mv -vf package/vernesong/OpenClash/luci-app-openclash/ "${CUSTOM_DIR}/"
 rm -rf package/vernesong/
 
