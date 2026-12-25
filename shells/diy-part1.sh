@@ -20,13 +20,12 @@
 
 # 添加friendly-bits/geoip-shell
 git clone https://github.com/friendly-bits/geoip-shell.git package/friendly-bits/geoip-shell
-chmod +x package/friendly-bits/geoip-shell/OpenWrt/prep-owrt-package.sh
-package/friendly-bits/geoip-shell/OpenWrt/prep-owrt-package.sh 4
+sh package/friendly-bits/geoip-shell/OpenWrt/prep-owrt-package.sh 4
 mv -vf "${HOME}/geoip-shell/owrt-build/" "${CUSTOM_DIR}/geoip-shell"
 rm -rf package/friendly-bits/
 
 # 修改friendly-bits/geoip-shell
-sed -i 's|PKG_SOURCE_VERSION:=.*|PKG_SOURCE_VERSION:=v\$(PKG_VERSION)|' "${CUSTOM_DIR}/geoip-shell/Makefile"
+sed -i 's|^PKG_SOURCE_VERSION:=.*|PKG_SOURCE_VERSION:=v$(PKG_VERSION)|' "${CUSTOM_DIR}/geoip-shell/Makefile"
 sed -i 's|PKG_SOURCE_URL:=.*|PKG_SOURCE_URL:=https://github.com/friendly-bits/geoip-shell.git|' "${CUSTOM_DIR}/geoip-shell/Makefile"
 sed -i '/define Package\/geoip-shell\/postinst\/Default/a exit 0' "${CUSTOM_DIR}/geoip-shell/Makefile"
 sed -i 's/return 0/exit 0/g' "${CUSTOM_DIR}/geoip-shell/Makefile"
