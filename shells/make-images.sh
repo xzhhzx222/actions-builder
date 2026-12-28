@@ -17,12 +17,15 @@ make info
 echo "::endgroup::"
 
 CUSTOM_PKG="\
-  -kmod-8139cp -kmod-8139too -kmod-amazon-ena -kmod-bnx2 -kmod-dwmac-intel \
-  -kmod-forcedeth -kmod-pcnet32 -kmod-r8101 -kmod-tulip -kmod-usb-net-rtl8150 \
-  \
   -default-settings -default-settings-chn \
   \
-  autocore git-http htop iperf3 python3 tree vim-full \
+  -kmod-8139cp -kmod-8139too -kmod-amazon-ena -kmod-bnx2 \
+  -kmod-dwmac-intel -kmod-forcedeth -kmod-pcnet32 -kmod-r8101 \
+  -kmod-tulip -kmod-usb-net-rtl8150 \
+  \
+  grub2 grub2-bios-setup grub2-efi \
+  \
+  autocore git-http htop iperf3 python3 tcpdump tree vim-full \
   \
   luci \
   \
@@ -33,10 +36,11 @@ CUSTOM_PKG="\
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
   kmod-crypto-ecdh kmod-crypto-gcm kmod-crypto-sha256 kmod-inet-diag \
-  kmod-nft-tproxy \
+  kmod-nft-tproxy kmod-nft-xfrm \
   \
   strongswan-charon strongswan-mod-aes strongswan-mod-attr \
-  strongswan-mod-eap-identity strongswan-mod-eap-mschapv2 strongswan-mod-gcm \
+  strongswan-mod-curve25519 strongswan-mod-eap-identity \ 
+  strongswan-mod-eap-mschapv2 strongswan-mod-gcm \
   strongswan-mod-gmp strongswan-mod-hmac strongswan-mod-kernel-netlink \
   strongswan-mod-mgf1 strongswan-mod-openssl strongswan-mod-pem \
   strongswan-mod-pkcs1 strongswan-mod-pkcs12 strongswan-mod-pubkey \
@@ -53,12 +57,15 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  geoip-shell \
+  geoip-shell maofan-data maofan-stun \
   \
-  luci-app-advanced luci-app-openclash luci-app-rtp2httpd luci-app-wechatpush \
-  luci-app-wolplus \
+  luci-app-advanced luci-app-openclash luci-app-rtp2httpd \
+  luci-app-wechatpush luci-app-wolplus \
   \
-  luci-i18n-rtp2httpd-zh-cn luci-i18n-wechatpush-zh-cn luci-i18n-wolplus-zh-cn \
+  luci-i18n-argon-config-zh-cn luci-i18n-rtp2httpd-zh-cn \
+  luci-i18n-wechatpush-zh-cn luci-i18n-wolplus-zh-cn \
+  \
+  luci-theme-argon luci-theme-maofan \
   "
 
 echo "::group::make image"

@@ -17,7 +17,7 @@
 #echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 
-
+## luci-app
 # 添加friendly-bits/geoip-shell
 git clone https://github.com/friendly-bits/geoip-shell.git package/friendly-bits/geoip-shell
 sh package/friendly-bits/geoip-shell/OpenWrt/prep-owrt-package.sh 4
@@ -91,6 +91,15 @@ echo "msgstr \"网络唤醒++是一个远程唤醒本地计算机的工具\"" >>
 echo >> "${CUSTOM_DIR}/luci-app-wolplus/po/zh_Hans/wolplus.po"
 echo "msgid \"Wake Up Host\"" >> "${CUSTOM_DIR}/luci-app-wolplus/po/zh_Hans/wolplus.po"
 echo "msgstr \"唤醒设备\"" >> "${CUSTOM_DIR}/luci-app-wolplus/po/zh_Hans/wolplus.po"
+
+## luci-theme
+# 添加huladabang/luci-theme-maofan
+git clone https://github.com/huladabang/luci-theme-maofan.git package/huladabang/luci-theme-maofan
+mv -vf package/huladabang/luci-theme-maofan/packages/luci-app-maofan "${CUSTOM_DIR}/"
+mv -vf package/huladabang/luci-theme-maofan/packages/luci-theme-maofan "${CUSTOM_DIR}/"
+mv -vf package/huladabang/luci-theme-maofan/packages/maofan-data "${CUSTOM_DIR}/"
+mv -vf package/huladabang/luci-theme-maofan/packages/maofan-stun "${CUSTOM_DIR}/"
+rm -rf package/huladabang/
 
 # 添加jerrykuku/luci-theme-argon
 git clone https://github.com/jerrykuku/luci-theme-argon.git "${CUSTOM_DIR}/luci-theme-argon"
