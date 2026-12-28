@@ -159,7 +159,7 @@ jobs:
             --user root \
             -v "./ib/bin:${BUILD_DIR}/bin" \
             -v "./ib/files:${BUILD_DIR}/files" \
-            -v "./ib/packages:${BUILD_DIR}/packages/diy" \
+            -v "./ib/packages:${BUILD_DIR}/packages" \
             -v "./shells:${BUILD_DIR}/shells" \
             -e TARGET_PROFILE="${TARGET_PROFILE}" \
             -e MK_IMG_SH="${MK_IMG_SH}" \
