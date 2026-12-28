@@ -54,6 +54,3 @@ for pkg_name in "${CUSTOM_DIR}"/*/; do
     | sed -E 's/\.apk$//; s/^(.+)-([0-9][^-]*(-r[0-9]+)?)$/\1=\2/' \
     >> shells/pkg_version.txt
 done
-
-sort -u -o shells/pkg_version.txt shells/pkg_version.txt
-cat shells/pkg_version.txt
