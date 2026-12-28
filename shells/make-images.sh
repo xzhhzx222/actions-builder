@@ -13,7 +13,7 @@ sed -i 's/CONFIG_JSON_OVERVIEW_IMAGE_INFO=.*/# CONFIG_JSON_OVERVIEW_IMAGE_INFO i
 sed -i 's/CONFIG_JSON_CYCLONEDX_SBOM=.*/# CONFIG_JSON_CYCLONEDX_SBOM is not set/' .config
 
 #test
-sed -i '1i file:///home/build/immortalwrt/packages/packages.adb' repositories
+sed -i '1i file:///home/build/immortalwrt/packages/diy/packages.adb' repositories
 
 echo "::group::make info"
 make info
@@ -75,4 +75,3 @@ echo "::group::make image"
 make image PROFILE="${TARGET_PROFILE}" PACKAGES="${CUSTOM_PKG}" \
   FILES="files" ROOTFS_PARTSIZE="300"
 echo "::endgroup::"
-ls -l /home/build/immortalwrt/packages/
