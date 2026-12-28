@@ -8,12 +8,9 @@
 #
 # Packages
 #
+CONFIG_PACKAGE_maofan-data=m
+CONFIG_PACKAGE_maofan-stun=m
 CONFIG_PACKAGE_geoip-shell=m
-
-#
-# Collections
-#
-CONFIG_PACKAGE_luci-light=m
 
 #
 # Translations
@@ -33,3 +30,4 @@ CONFIG_PACKAGE_luci-app-wolplus=m
 # Themes
 #
 CONFIG_PACKAGE_luci-theme-argon=m
+CONFIG_PACKAGE_luci-theme-maofan=m
