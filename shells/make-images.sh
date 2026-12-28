@@ -1,7 +1,7 @@
 #!/bin/bash
-#==========================================================================
+#==============================================================
 # https://github.com/xzhhzx222/actions-builder
-#==========================================================================
+#==============================================================
 
 sed -i 's/CONFIG_TARGET_ROOTFS_TARGZ=.*/# CONFIG_TARGET_ROOTFS_TARGZ is not set/g' .config
 sed -i 's/CONFIG_ISO_IMAGES=.*/# CONFIG_ISO_IMAGES is not set/g' .config
@@ -59,8 +59,8 @@ CUSTOM_PKG="${CUSTOM_PKG} \
 CUSTOM_PKG="${CUSTOM_PKG} \
   geoip-shell maofan-data maofan-stun \
   \
-  luci-app-advanced luci-app-openclash luci-app-rtp2httpd \
-  luci-app-wechatpush luci-app-wolplus \
+  luci-app-advanced luci-app-maofan luci-app-openclash \
+  luci-app-rtp2httpd luci-app-wechatpush luci-app-wolplus \
   \
   luci-i18n-argon-config-zh-cn luci-i18n-rtp2httpd-zh-cn \
   luci-i18n-wechatpush-zh-cn luci-i18n-wolplus-zh-cn \

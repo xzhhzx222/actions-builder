@@ -1,7 +1,7 @@
 #!/bin/bash
-#==========================================================================
+#==============================================================
 # https://github.com/xzhhzx222/actions-builder
-#==========================================================================
+#==============================================================
 
 echo "::group::bash ${DIY_P1_SH}"
 bash "${DIY_P1_SH}"
@@ -19,29 +19,20 @@ echo "::group::feeds install luci-base"
 ./scripts/feeds install luci-base
 echo "::endgroup::"
 
-# echo "::group::feeds install luci-light"
-# ./scripts/feeds install luci-light
-# echo "::endgroup::"
-
 for pkg_name in "${CUSTOM_DIR}"/*/; do
   echo "::group::feeds install $(basename "${pkg_name}")"
   ./scripts/feeds install "$(basename "${pkg_name}")"
   echo "::endgroup::"
 done
 
-# echo "::group::bash ${DIY_P2_SH}"
-# bash "${DIY_P2_SH}"
-# echo "::endgroup::"
+echo "::group::bash ${DIY_P2_SH}"
+bash "${DIY_P2_SH}"
+echo "::endgroup::"
 
 echo "::group::make defconfig"
 cp -vf "${CONFIG_FILE}" .config
 make defconfig
 echo "::endgroup::"
-
-# echo "::group::complie package/feeds/luci/luci-light with $(nproc) threads"
-# make package/feeds/luci/luci-light/compile -j$(($(nproc) + 1)) || \
-# make package/feeds/luci/luci-light/compile -j1 V=s
-# echo "::endgroup::"
 
 for pkg_name in "${CUSTOM_DIR}"/*/; do
   echo "::group::complie ${pkg_name} with $(nproc) threads"
