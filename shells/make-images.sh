@@ -12,9 +12,6 @@ sed -i 's/CONFIG_VHDX_IMAGES=.*/# CONFIG_VHDX_IMAGES is not set/' .config
 sed -i 's/CONFIG_JSON_OVERVIEW_IMAGE_INFO=.*/# CONFIG_JSON_OVERVIEW_IMAGE_INFO is not set/' .config
 sed -i 's/CONFIG_JSON_CYCLONEDX_SBOM=.*/# CONFIG_JSON_CYCLONEDX_SBOM is not set/' .config
 
-#test
-sed -i '1i /home/build/immortalwrt/packages/packages.adb' repositories
-
 echo "::group::make info"
 make info
 echo "::endgroup::"
@@ -60,20 +57,10 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  geoip-shell maofan-data maofan-stun \
-  \
-  luci-app-advanced luci-app-maofan luci-app-openclash \
-  luci-app-rtp2httpd luci-app-wechatpush luci-app-wolplus \
-  \
-  luci-i18n-argon-config-zh-cn luci-i18n-rtp2httpd-zh-cn \
-  luci-i18n-wechatpush-zh-cn luci-i18n-wolplus-zh-cn \
-  \
-  luci-theme-argon luci-theme-maofan \
+  $(cat shell/pkg_versions.txt) \
   "
 
 echo "::group::make image"
 make image PROFILE="${TARGET_PROFILE}" PACKAGES="${CUSTOM_PKG}" \
   FILES="files" ROOTFS_PARTSIZE="300"
 echo "::endgroup::"
-
-ls -l /home/build/immortalwrt/packages/
