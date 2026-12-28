@@ -57,8 +57,10 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  $(cat shells/pkg_versions.txt) \
+  $(cat shells/pkg_version.txt) \
   "
+
+cat "${CUSTOM_PKG}"
 
 echo "::group::make image"
 make image PROFILE="${TARGET_PROFILE}" PACKAGES="${CUSTOM_PKG}" \
