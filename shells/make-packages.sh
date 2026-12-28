@@ -52,7 +52,7 @@ for pkg_name in "${CUSTOM_DIR}"/*/; do
   find bin/packages -name "${pkg_base}-[0-9]*.apk" -o -name "luci-i18n-${pkg_base#luci-app-}-*.apk" \
     | xargs -r -n1 basename \
     | sed -E 's/\.apk$//; s/^(.+)-([0-9][^-]*(-r[0-9]+)?)$/\1=\2/' \
-    >> shell/pkg_version.txt
+    >> shells/pkg_version.txt
 done
 
-cat shell/pkg_version.txt
+cat shells/pkg_version.txt
