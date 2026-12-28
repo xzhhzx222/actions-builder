@@ -12,6 +12,9 @@ sed -i 's/CONFIG_VHDX_IMAGES=.*/# CONFIG_VHDX_IMAGES is not set/' .config
 sed -i 's/CONFIG_JSON_OVERVIEW_IMAGE_INFO=.*/# CONFIG_JSON_OVERVIEW_IMAGE_INFO is not set/' .config
 sed -i 's/CONFIG_JSON_CYCLONEDX_SBOM=.*/# CONFIG_JSON_CYCLONEDX_SBOM is not set/' .config
 
+#test
+sed -i '1i file:///home/build/immortalwrt/packages/packages.adb' repositories
+
 echo "::group::make info"
 make info
 echo "::endgroup::"
