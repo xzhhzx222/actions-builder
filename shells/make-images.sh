@@ -57,7 +57,7 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  $(sort -u shells/pkg_version.txt | tr '\n' ' ') \
+  $(sort -u shells/pkg_version.txt | sed 's/.*/"&"/' | tr '\n' ' ') \
   "
 
 echo "::group::make image"

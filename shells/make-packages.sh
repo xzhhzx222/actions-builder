@@ -48,9 +48,13 @@ for pkg_name in "${CUSTOM_DIR}"/*/; do
   make ${pkg_name}compile -j1 V=s
   echo "::endgroup::"
 
-  find bin/packages -name "${pkg_base}-[0-9]*.apk" \
+  find bin/packages \( -name "${pkg_base}-[0-9]*.apk" \
     -o -name "luci-i18n-${pkg_base#luci-app-}-*.apk" \
+    -o -name "luci-i18n-${pkg_base#luci-theme-}-config-*.apk" \) \
     | xargs -r -n1 basename \
+  # find bin/packages -name "${pkg_base}-[0-9]*.apk" \
+  #   -o -name "luci-i18n-${pkg_base#luci-app-}-*.apk" \
+  #   | xargs -r -n1 basename \
     | sed -E 's/\.apk$//; s/^(.+)-([0-9][^-]*(-r[0-9]+)?)$/\1=\2/' \
     >> shells/pkg_version.txt
 done
