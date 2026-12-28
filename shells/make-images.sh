@@ -39,7 +39,7 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   kmod-nft-tproxy kmod-nft-xfrm \
   \
   strongswan-charon strongswan-mod-aes strongswan-mod-attr \
-  strongswan-mod-curve25519 strongswan-mod-eap-identity \ 
+  strongswan-mod-curve25519 strongswan-mod-eap-identity \
   strongswan-mod-eap-mschapv2 strongswan-mod-gcm \
   strongswan-mod-gmp strongswan-mod-hmac strongswan-mod-kernel-netlink \
   strongswan-mod-mgf1 strongswan-mod-openssl strongswan-mod-pem \
