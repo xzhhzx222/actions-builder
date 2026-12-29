@@ -57,11 +57,18 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  $(sort -u shells/pkg_version.txt | tr '\n' ' ') \
+  geoip-shell maofan-data maofan-stun \
+  \
+  luci-app-advanced luci-app-maofan luci-app-openclash \
+  luci-app-rtp2httpd luci-app-wechatpush luci-app-wolplus \
+  \
+  luci-i18n-argon-config-zh-cn luci-i18n-rtp2httpd-zh-cn \
+  luci-i18n-wechatpush-zh-cn luci-i18n-wolplus-zh-cn \
+  \
+  luci-theme-argon luci-theme-maofan \
   "
 
 echo "::group::make image"
-sed -i '/eval pkg_name:=/s/$/ $(eval pkg_ver:=)/' Makefile
 make image PROFILE="${TARGET_PROFILE}" PACKAGES="${CUSTOM_PKG}" \
   FILES="files" ROOTFS_PARTSIZE="300"
 echo "::endgroup::"

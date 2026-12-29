@@ -34,23 +34,9 @@ cp -vf "${CONFIG_FILE}" .config
 make defconfig
 echo "::endgroup::"
 
-# for pkg_name in "${CUSTOM_DIR}"/*/; do
-#   echo "::group::compile ${pkg_name} with $(nproc) threads"
-#   make ${pkg_name}compile -j$(($(nproc) + 1)) || \
-#   make ${pkg_name}compile -j1 V=s
-#   echo "::endgroup::"
-# done
-
 for pkg_name in "${CUSTOM_DIR}"/*/; do
-  pkg_base="$(basename "${pkg_name}")"
   echo "::group::compile ${pkg_name} with $(nproc) threads"
   make ${pkg_name}compile -j$(($(nproc) + 1)) || \
   make ${pkg_name}compile -j1 V=s
   echo "::endgroup::"
-
-  find bin/packages -name "${pkg_base}-[0-9]*.apk" \
-    -o -name "luci-i18n-${pkg_base#luci-app-}-*.apk" \
-    | xargs -r -n1 basename \
-    | sed -E 's/\.apk$//; s/^(.+)-([0-9][^-]*(-r[0-9]+)?)$/\1=\2/' \
-    >> shells/pkg_version.txt
 done

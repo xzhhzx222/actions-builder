@@ -21,4 +21,4 @@
 
 
 # 修改luci
-# sed -i 's|yday=.*|yday="$$(date --utc "+%y.%j")"; \\|' feeds/luci/luci.mk
+sed -i 's|yday=.*|yday="$$(date --utc "+%y.%j")"; \\|' feeds/luci/luci.mk
