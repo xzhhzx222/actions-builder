@@ -26,14 +26,13 @@ rm -rf package/friendly-bits/
 
 # 修改friendly-bits/geoip-shell
 sed -i 's|^PKG_SOURCE_VERSION:=.*|PKG_SOURCE_VERSION:=v$(PKG_VERSION)|' "${CUSTOM_DIR}/geoip-shell/Makefile"
-sed -i 's|PKG_SOURCE_URL:=.*|PKG_SOURCE_URL:=https://github.com/friendly-bits/geoip-shell.git|' "${CUSTOM_DIR}/geoip-shell/Makefile"
+sed -i 's|^PKG_SOURCE_URL:=.*|PKG_SOURCE_URL:=https://github.com/friendly-bits/geoip-shell.git|' "${CUSTOM_DIR}/geoip-shell/Makefile"
 sed -i '/define Package\/geoip-shell\/postinst\/Default/a exit 0' "${CUSTOM_DIR}/geoip-shell/Makefile"
 sed -i 's/return 0/exit 0/g' "${CUSTOM_DIR}/geoip-shell/Makefile"
 
 # 添加stackia/rtp2httpd
 git clone https://github.com/stackia/rtp2httpd.git package/stackia/rtp2httpd
-mv -vf package/stackia/rtp2httpd/openwrt-support/luci-app-rtp2httpd/ "${CUSTOM_DIR}/"
-mv -vf package/stackia/rtp2httpd/openwrt-support/rtp2httpd/ "${CUSTOM_DIR}/"
+mv -vf package/stackia/rtp2httpd/openwrt-support/*/ "${CUSTOM_DIR}/"
 rm -rf package/stackia/
 
 # 修改stackia/rtp2httpd
@@ -69,6 +68,8 @@ git clone https://github.com/sirpdboy/luci-app-timecontrol.git "${CUSTOM_DIR}/lu
 git clone https://github.com/tty228/luci-app-wechatpush.git "${CUSTOM_DIR}/luci-app-wechatpush"
 
 # 修改tty228/luci-app-wechatpush
+sed -i "s|^PKG_VERSION:=.*|PKG_VERSION:=$(date -u +%y.%j)|" "${CUSTOM_DIR}/luci-app-wechatpush/Makefile"
+sed -i 's|^PKG_RELEASE:=.*|PKG_RELEASE:=1|' "${CUSTOM_DIR}/luci-app-wechatpush/Makefile"
 # sed -i 's/\${str_linefeed}/\\\\n/g' "${CUSTOM_DIR}/luci-app-wechatpush/root/usr/share/wechatpush/api/qywx_mpnews.json"
 # sed -i 's/\${1} ${nowtime}/${nowtime}\\\\n${1}/g' "${CUSTOM_DIR}/luci-app-wechatpush/root/usr/share/wechatpush/api/qywx_mpnews.json"
 
@@ -95,11 +96,12 @@ echo "msgstr \"唤醒设备\"" >> "${CUSTOM_DIR}/luci-app-wolplus/po/zh_Hans/wol
 ## luci-theme
 # 添加huladabang/luci-theme-maofan
 git clone https://github.com/huladabang/luci-theme-maofan.git package/huladabang/luci-theme-maofan
-mv -vf package/huladabang/luci-theme-maofan/packages/luci-app-maofan "${CUSTOM_DIR}/"
-mv -vf package/huladabang/luci-theme-maofan/packages/luci-theme-maofan "${CUSTOM_DIR}/"
-mv -vf package/huladabang/luci-theme-maofan/packages/maofan-data "${CUSTOM_DIR}/"
-mv -vf package/huladabang/luci-theme-maofan/packages/maofan-stun "${CUSTOM_DIR}/"
+mv -vf package/huladabang/luci-theme-maofan/packages/*/ "${CUSTOM_DIR}/"
 rm -rf package/huladabang/
 
 # 添加jerrykuku/luci-theme-argon
 git clone https://github.com/jerrykuku/luci-theme-argon.git "${CUSTOM_DIR}/luci-theme-argon"
+
+# 修改jerrykuku/luci-theme-argon
+sed -i "s|^PKG_VERSION:=.*|PKG_VERSION:=$(date -u +%y.%j)|" "${CUSTOM_DIR}/luci-theme-argon/compat/luci-app-argon-config/Makefile"
+sed -i 's|^PKG_RELEASE:=.*|PKG_RELEASE:=1|' "${CUSTOM_DIR}/luci-theme-argon/compat/luci-app-argon-config/Makefile"

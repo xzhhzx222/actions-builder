@@ -18,7 +18,3 @@
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
-
-
-# 修改luci
-sed -i 's|yday=.*|yday="$$(date --utc "+%y.%j")"; \\|' feeds/luci/luci.mk
