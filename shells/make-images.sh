@@ -57,10 +57,11 @@ CUSTOM_PKG="${CUSTOM_PKG} \
   luci-proto-xfrm \
   "
 CUSTOM_PKG="${CUSTOM_PKG} \
-  $(sort -u shells/pkg_version.txt | sed 's/.*/"&"/' | tr '\n' ' ') \
+  $(sort -u shells/pkg_version.txt | tr '\n' ' ') \
   "
 
 echo "::group::make image"
+sed -i '/eval pkg_name:=/s/$/ $(eval pkg_ver:=)/' Makefile
 make image PROFILE="${TARGET_PROFILE}" PACKAGES="${CUSTOM_PKG}" \
   FILES="files" ROOTFS_PARTSIZE="300"
 echo "::endgroup::"
