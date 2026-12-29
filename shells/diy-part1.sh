@@ -68,8 +68,7 @@ git clone https://github.com/sirpdboy/luci-app-timecontrol.git "${CUSTOM_DIR}/lu
 git clone https://github.com/tty228/luci-app-wechatpush.git "${CUSTOM_DIR}/luci-app-wechatpush"
 
 # 修改tty228/luci-app-wechatpush
-# sed -i "s/^PKG_VERSION:=.*/PKG_VERSION:=$(date -u +%y.%j)/" "${CUSTOM_DIR}/luci-app-wechatpush/Makefile"
-sed -i '/^PKG_VERSION:=/a PKG_PO_VERSION:=$(shell date -u +%y.%j)' "${CUSTOM_DIR}/luci-app-wechatpush/Makefile"
+sed -i '/^PKG_VERSION:=/a PKG_PO_VERSION:=$(shell date +%Y%m%d)' "${CUSTOM_DIR}/luci-app-wechatpush/Makefile"
 # sed -i 's/\${str_linefeed}/\\\\n/g' "${CUSTOM_DIR}/luci-app-wechatpush/root/usr/share/wechatpush/api/qywx_mpnews.json"
 # sed -i 's/\${1} ${nowtime}/${nowtime}\\\\n${1}/g' "${CUSTOM_DIR}/luci-app-wechatpush/root/usr/share/wechatpush/api/qywx_mpnews.json"
 
@@ -103,5 +102,5 @@ rm -rf package/huladabang/
 git clone https://github.com/jerrykuku/luci-theme-argon.git "${CUSTOM_DIR}/luci-theme-argon"
 
 # 修改jerrykuku/luci-theme-argon
-sed -i 's/^PKG_VERSION:=.*/PKG_VERSION:=$(shell date -u +%y.%j)/' "${CUSTOM_DIR}/luci-theme-argon/Makefile"
-sed -i 's/^PKG_RELEASE:=.*/PKG_RELEASE:=1/' "${CUSTOM_DIR}/luci-theme-argon/Makefile"
+sed -i 's/^PKG_PO_VERSION:=.*/PKG_PO_VERSION:=$(shell date +%Y%m%d)/' "${CUSTOM_DIR}/luci-theme-argon/Makefile"
+
