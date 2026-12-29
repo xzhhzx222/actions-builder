@@ -103,4 +103,3 @@ git clone https://github.com/jerrykuku/luci-theme-argon.git "${CUSTOM_DIR}/luci-
 
 # 修改jerrykuku/luci-theme-argon
 sed -i 's/^PKG_PO_VERSION:=.*/PKG_PO_VERSION:=$(shell date +%Y%m%d)/' "${CUSTOM_DIR}/luci-theme-argon/Makefile"
-
