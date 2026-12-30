@@ -8,8 +8,6 @@
 #
 # Packages
 #
-CONFIG_PACKAGE_maofan-data=m
-CONFIG_PACKAGE_maofan-stun=m
 CONFIG_PACKAGE_geoip-shell=m
 
 #
