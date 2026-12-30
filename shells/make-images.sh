@@ -28,7 +28,7 @@ CUSTOM_PKG="\
   acme-acmesh-dnsapi autocore ddns-scripts-cloudflare git-http htop \
   iperf3 python3 qemu-ga tcpdump tree vim-full \
   \
-  luci \
+  luci-compat \
   \
   luci-app-ddns luci-app-ramfree luci-app-timewol \
   \
