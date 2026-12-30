@@ -36,7 +36,6 @@ CONFIG_PACKAGE_grub2=y
 CONFIG_PACKAGE_grub2-bios-setup=y
 CONFIG_PACKAGE_grub2-efi=y
 
-
 #
 # Network Devices
 #
