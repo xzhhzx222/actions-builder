@@ -219,7 +219,7 @@ jobs:
           } > README.md
 
           git add -A
-          git commit -m "Updated"
+          git commit -m "Updated on $(date)"
 
           git branch -M "${{ matrix.target }}"
 
