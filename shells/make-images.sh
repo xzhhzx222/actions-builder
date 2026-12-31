@@ -28,7 +28,7 @@ CUSTOM_PKG="\
   kmod-inet-diag kmod-nft-tproxy \
   \
   acme-acmesh-dnsapi autocore ddns-scripts-cloudflare git-http htop \
-  iperf3 ipset python3 qemu-ga tcpdump tree vim-full \
+  iperf3 python3 qemu-ga tcpdump tree vim-full \
   \
   luci-compat \
   \
