@@ -17,6 +17,7 @@
 #echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 
+
 ## luci-app
 # 添加friendly-bits/geoip-shell
 git clone https://github.com/friendly-bits/geoip-shell.git package/friendly-bits/geoip-shell
