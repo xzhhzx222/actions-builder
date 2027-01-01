@@ -19,6 +19,10 @@ echo "::group::feeds install luci-base"
 ./scripts/feeds install luci-base
 echo "::endgroup::"
 
+echo "::group::feeds install strongswan"
+./scripts/feeds install strongswan
+echo "::endgroup::"
+
 for pkg_name in "${CUSTOM_DIR}"/*/; do
   echo "::group::feeds install $(basename "${pkg_name}")"
   ./scripts/feeds install "$(basename "${pkg_name}")"
@@ -32,6 +36,11 @@ echo "::endgroup::"
 echo "::group::make defconfig"
 cp -vf "${CONFIG_FILE}" .config
 make defconfig
+echo "::endgroup::"
+
+echo "::group::complie package/feeds/packages/strongswan with $(nproc) threads"
+make package/feeds/packages/strongswan/compile -j$(($(nproc) + 1)) || \
+make package/feeds/packages/strongswan/compile -j1 V=s
 echo "::endgroup::"
 
 for pkg_name in "${CUSTOM_DIR}"/*/; do

@@ -18,3 +18,7 @@
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
+
+
+# 修改strongswan
+sed -i 's/^PKG_RELEASE:=.*/PKG_RELEASE:=$(shell date +%Y%m%d)/' package/feeds/packages/strongswan/Makefile
